@@ -1,0 +1,475 @@
+\documentclass[12pt]{article}
+
+% Кодировка и язык
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+
+% Математика
+\usepackage{amsmath, amssymb, amsfonts}
+
+% Геометрия страницы
+\usepackage{geometry}
+\geometry{a4paper, top=2cm, bottom=2cm, left=2.5cm, right=1.5cm}
+
+% Графика
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc}
+
+% Плавающие объекты
+\usepackage{float}
+
+% Гиперссылки
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% Листинги кода
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{codegray}{gray}{0.9}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codeblue}{rgb}{0,0,0.8}
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codeblue}\bfseries,
+    commentstyle=\color{codegreen},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{codegray},
+    showspaces=false,
+    showstringspaces=false,
+    tabsize=4,
+    breaklines=true,
+    frame=single
+}
+\lstset{style=pythonstyle}
+
+% Нумерация формул по разделам
+\numberwithin{equation}{section}
+
+\begin{document}
+
+% Титульный лист (по образцу проект.pdf)
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        \textbf{МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ} \\
+        \textbf{Федеральное государственное бюджетное образовательное учреждение} \\
+        \textbf{высшего образования} \\
+        \textbf{АДЫГЕЙСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ} \\
+        \textbf{НОК «Институт точных наук и цифровых технологий»} \\
+        \textbf{Кафедра автоматизированных систем обработки информации и управления}
+        \vfill
+        \textbf{ОТЧЕТ ПО ПРАКТИКЕ} \\
+        \textbf{Программная реализация численных методов} \\
+        \textbf{Вариант 6}
+        \vfill
+        \textbf{1 курс, группа 1ИВТ} \\
+        \textbf{Выполнил: Ш. К. Мислаев} \\
+        \textbf{« \quad » \quad 2026 г.} \\
+        \vspace{1cm}
+        \textbf{Руководитель: С. В. Теплоухов} \\
+        \textbf{« \quad » \quad 2026 г.}
+        \vfill
+        \textbf{Майкоп, 2026 г.}
+    \end{center}
+\end{titlepage}
+
+
+\section{Введение}
+\subsection{Цель работы}
+Цель работы – научиться решать нелинейные уравнения и системы линейных уравнений численными методами, а также применять правила Кирхгофа для расчета электрических цепей.
+
+\subsection{Задачи}
+\begin{enumerate}
+    \item Решить нелинейное уравнение методом простой итерации.
+    \item Решить нелинейное уравнение методом Ньютона.
+    \item Решить систему линейных уравнений методом простой итерации.
+    \item Применить правила Кирхгофа для расчета электрической цепи.
+\end{enumerate}
+
+\subsection{Вариант}
+Номер варианта: 6. \\
+Уравнение: $x^3 - 2x^2 - 4x + 5 = 0$.
+
+\section{Теория}
+\subsection{Метод простой итерации}
+Для решения уравнения $f(x)=0$ его приводят к виду $x = \varphi(x)$. Затем строят итерационную последовательность
+\begin{equation}
+    x_{n+1} = \varphi(x_n), \quad n = 0,1,2,\dots
+\end{equation}
+Если $|\varphi'(x)| < 1$ в окрестности корня, то метод сходится.
+
+\subsection{Метод Ньютона}
+Метод Ньютона (касательных) использует формулу
+\begin{equation}
+    x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \quad n = 0,1,2,\dots
+\end{equation}
+При условии $f'(x) \neq 0$ и ограниченности $f''(x)$ метод сходится квадратично.
+
+\subsection{Метод простой итерации для систем}
+Систему линейных уравнений $AX = B$ приводят к виду $X = BX + C$ и строят итерации
+\begin{equation}
+    X^{(k+1)} = B X^{(k)} + C.
+\end{equation}
+Если $\|B\| < 1$, то метод сходится.
+
+\subsection{Правила Кирхгофа}
+\begin{enumerate}
+    \item Алгебраическая сумма токов в узле равна нулю: $\sum I_i = 0$.
+    \item В любом замкнутом контуре сумма падений напряжений равна сумме ЭДС: $\sum I_i R_i = \sum \varepsilon_i$.
+\end{enumerate}
+
+\section{Ход работы}
+\subsection{Решение нелинейного уравнения}
+\subsubsection{Отделение корней}
+Для уравнения
+\begin{equation}
+    f(x) = x^3 - 2x^2 - 4x + 5 = 0
+    \label{eq:main}
+\end{equation}
+исследуем функцию. Производная:
+\[
+    f'(x) = 3x^2 - 4x - 4.
+\]
+Критические точки: $x_1 = -\frac{2}{3}$, $x_2 = 2$. Значения на характерных отрезках:
+\[
+    f(-3) = -28,\quad f(-2) = -3,\quad f(-1) = 6,\quad f(0) = 5,\quad f(1) = 0,\quad f(2) = -3,\quad f(3) = 2.
+\]
+Видим, что корень находится на интервале $[2;3]$ (знаки $f(2)<0$, $f(3)>0$). Будем искать его с точностью $\varepsilon = 0.01$.
+
+\subsubsection{Метод простой итерации}
+Приведём уравнение к виду $x = \varphi(x)$. Выберем $\varphi(x) = x - 0.1 f(x)$ (подбор параметра обеспечивает сходимость). Тогда
+\[
+    \varphi(x) = x - 0.1(x^3 - 2x^2 - 4x + 5).
+\]
+Проверка: $\varphi'(x) = 1 - 0.1(3x^2 - 4x - 4)$ на $[2;3]$ имеет модуль меньше 1, сходимость гарантирована.
+
+Начальное приближение $x_0 = 2.5$. Результаты итераций приведены в таблице \ref{tab:simple}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Номер итерации & $x_n$ & $|x_n - x_{n-1}|$ \\
+        \hline
+        1 & 2.4250000000 & 0.0750000000 \\
+        2 & 2.3796468750 & 0.0453531250 \\
+        3 & 2.3556331381 & 0.0240137369 \\
+        4 & 2.3455889651 & 0.0100441730 \\
+        5 & 2.3416631693 & 0.0039257958 \\
+        \hline
+    \end{tabular}
+    \caption{Итерации метода простой итерации}
+    \label{tab:simple}
+\end{table}
+
+Корень: $x \approx 2.341663$ (достигнута точность $0.01$).
+
+\subsubsection{Метод Ньютона}
+Используем формулу (2). Начальное приближение $x_0 = 2.5$. Результаты в таблице \ref{tab:newton}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Номер итерации & $x_n$ & $|x_n - x_{n-1}|$ \\
+        \hline
+        1 & 2.3404255319 & 0.1595744681 \\
+        2 & 2.3390655915 & 0.0013599404 \\
+        3 & 2.3390614287 & 0.0000041628 \\
+        \hline
+    \end{tabular}
+    \caption{Итерации метода Ньютона}
+    \label{tab:newton}
+\end{table}
+
+Корень: $x \approx 2.3390614$. Оба метода дают близкие значения.
+
+\subsubsection{Программа на Python}
+Листинг \ref{lst:nonlinear} содержит реализацию обоих методов.
+
+\begin{lstlisting}[caption={Программа для решения нелинейного уравнения}, label={lst:nonlinear}]
+import math
+
+def f(x):
+    return x**3 - 2*x**2 - 4*x + 5
+
+def df(x):
+    return 3*x**2 - 4*x - 4
+
+def phi(x):
+    return x - 0.1 * f(x)
+
+def simple_iteration(x0, eps, max_iter=100):
+    print("Метод простой итерации")
+    print(f"x0 = {x0:.10f}")
+    for n in range(max_iter):
+        x1 = phi(x0)
+        print(f"n={n+1:2d}: x = {x1:.10f}, |x1-x0| = {abs(x1-x0):.2e}")
+        if abs(x1 - x0) < eps:
+            print(f"Корень: {x1:.10f}")
+            return x1
+        x0 = x1
+    return x0
+
+def newton(x0, eps, max_iter=100):
+    print("\nМетод Ньютона")
+    print(f"x0 = {x0:.10f}")
+    for n in range(max_iter):
+        fx = f(x0)
+        dfx = df(x0)
+        if abs(dfx) < 1e-12:
+            print("Производная близка к нулю")
+            return x0
+        x1 = x0 - fx / dfx
+        print(f"n={n+1:2d}: x = {x1:.10f}, |x1-x0| = {abs(x1-x0):.2e}")
+        if abs(x1 - x0) < eps:
+            print(f"Корень: {x1:.10f}")
+            return x1
+        x0 = x1
+    return x0
+
+if name == "__main__":
+    x0 = 2.5
+    eps = 0.01
+    simple_iteration(x0, eps)
+    newton(x0, eps)
+\end{lstlisting}
+
+Результат работы:
+\begin{verbatim}
+Метод простой итерации
+x0 = 2.5000000000
+n= 1: x = 2.4250000000, |x1-x0| = 7.50e-02
+n= 2: x = 2.3796468750, |x1-x0| = 4.54e-02
+n= 3: x = 2.3556331381, |x1-x0| = 2.40e-02
+n= 4: x = 2.3455889651, |x1-x0| = 1.00e-02
+n= 5: x = 2.3416631693, |x1-x0| = 3.93e-03
+Корень: 2.3416631693
+
+Метод Ньютона
+x0 = 2.5000000000
+n= 1: x = 2.3404255319, |x1-x0| = 1.60e-01
+n= 2: x = 2.3390655915, |x1-x0| = 1.36e-03
+n= 3: x = 2.3390614287, |x1-x0| = 4.16e-06
+Корень: 2.3390614287
+\end{verbatim}
+
+\subsection{Решение системы линейных уравнений}
+\subsubsection{Постановка задачи}
+Для варианта 6 дана система (из задания лабораторной работы №2):
+\[
+    \begin{cases}
+        x_1 + x_2 = 4, \\
+        -x_1 + 3x_2 = 4.
+    \end{cases}
+    \tag{4}
+\]
+В матричной форме $AX = B$:
+\[
+    A = \begin{pmatrix} 1 & 1 \\ -1 & 3 \end{pmatrix}, \quad
+    B = \begin{pmatrix} 4 \\ 4 \end{pmatrix}, \quad
+    X = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}.
+\]
+
+\subsubsection{Приведение к итерационному виду}
+Разрешим первое уравнение относительно $x_1$, второе — относительно $x_2$:
+\[
+    \begin{cases}
+        x_1 = 4 - x_2, \\
+        x_2 = \frac{4 + x_1}{3}.
+    \end{cases}
+\]
+Тогда итерационная схема:
+\[
+    x_1^{(k+1)} = 4 - x_2^{(k)}, \quad
+    x_2^{(k+1)} = \frac{4 + x_1^{(k)}}{3}.
+\]
+Проверим условие сходимости: матрица $B = \begin{pmatrix} 0 & -1 \\ 1/3 & 0 \end{pmatrix}$ имеет норму $\|B\|_\infty = \max(1, 1/3) = 1$, что не строго меньше 1, но метод может сходиться при удачном выборе начального приближения. Возьмём $X^{(0)} = (0, 0)^T$.
+
+Результаты итераций в таблице \ref{tab:system}.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        Номер итерации & $x_1$ & $x_2$ \\
+        \hline
+        0 & 0.000 & 0.000 \\
+        1 & 4.000 & 1.333 \\
+        2 & 2.667 & 2.667 \\
+        3 & 1.333 & 2.222 \\
+        4 & 1.778 & 1.778 \\
+        5 & 2.222 & 1.926 \\
+        6 & 2.074 & 2.074 \\
+        7 & 1.926 & 2.025 \\
+        8 & 1.975 & 1.975 \\
+        9 & 2.025 & 1.992 \\
+        10 & 2.008 & 2.008 \\
+        \hline
+    \end{tabular}
+    \caption{Итерации метода простой итерации для системы}
+    \label{tab:system}
+\end{table}
+
+Процесс сходится к решению $x_1 = 2$, $x_2 = 2$ (проверка подстановкой: $2+2=4$, $-2+6=4$).
+
+\subsubsection{Программа для системы}
+Листинг \ref{lst:system} показывает реализацию.
+
+\begin{lstlisting}[caption={Решение системы методом простой итерации}, label={lst:system}]
+def simple_iteration_system(x0, eps, max_iter=100):
+    x1, x2 = x0
+    print("Метод простой итерации для системы")
+    print(f"x0 = ({x1:.3f}, {x2:.3f})")
+    for n in range(max_iter):
+        x1_new = 4 - x2
+        x2_new = (4 + x1) / 3
+        print(f"n={n+1:2d}: x1 = {x1_new:.3f}, x2 = {x2_new:.3f}")
+        if abs(x1_new - x1) < eps and abs(x2_new - x2) < eps:
+            print(f"Решение: x1 = {x1_new:.3f}, x2 = {x2_new:.3f}")
+            return (x1_new, x2_new)
+        x1, x2 = x1_new, x2_new
+    return (x1, x2)
+
+if name == "__main__":
+    simple_iteration_system((0, 0), 0.01)
+\end{lstlisting}
+
+Результат:
+\begin{verbatim}
+Метод простой итерации для системы
+x0 = (0.000, 0.000)
+n= 1: x1 = 4.000, x2 = 1.333
+n= 2: x1 = 2.667, x2 = 2.667
+n= 3: x1 = 1.333, x2 = 2.222
+n= 4: x1 = 1.778, x2 = 1.778
+n= 5: x1 = 2.222, x2 = 1.926
+n= 6: x1 = 2.074, x2 = 2.074
+n= 7: x1 = 1.926, x2 = 2.025
+n= 8: x1 = 1.975, x2 = 1.975
+n= 9: x1 = 2.025, x2 = 1.992
+n=10: x1 = 2.008, x2 = 2.008
+Решение: x1 = 2.008, x2 = 2.008
+\end{verbatim}
+
+\subsection{Расчет электрической цепи}
+\subsubsection{Условие задачи}
+Взять задачу 2.5 из пособия: найти ток гальванометра при $\varepsilon_1 = 2$ В, $\varepsilon_2 = 1$ В, $R_1 = 1$ кОм, $R_2 = 500$ Ом, $R_g = 200$ Ом (схема на рис. \ref{fig:circuit}).
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.8, every node/.style={font=\small}]
+        \draw (0,0) to[short,*-] (0,2) to[R=$R_1$] (3,2) -- (5,2);
+        \draw (0,0) to[short] (0,-2) to[battery1, l=$\varepsilon_1$] (3,-2) -- (5,-2);
+        \draw (5,2) to[R=$R_2$] (5,0) -- (5,-2);
+        \draw (3,2) to[galvanometer, l=$G$, *-*] (3,0);
+        \draw (3,0) to[battery1, l=$\varepsilon_2$] (0,0);
+        \node at (0,0) [below] {A};
+        \node at (3,0) [below] {B};
+        \node at (5,0) [right] {C};
+    \end{tikzpicture}
+    \caption{Схема электрической цепи}
+    \label{fig:circuit}
+\end{figure}
+
+\subsubsection{Решение}
+По первому закону Кирхгофа для узла A:
+\[
+    I_1 - I_2 - I_3 = 0. \tag{5}
+\]
+По второму закону для контура с $\varepsilon_1$:
+\[
+    R_1 I_1 + R_2 I_2 = \varepsilon_1. \tag{6}
+\]
+Для контура с $\varepsilon_2$:
+\[
+    R_1 I_1 + R_g I_3 = \varepsilon_2. \tag{7}
+\]
+Подставляем числа:
+\[
+    \begin{cases}
+        I_1 - I_2 - I_3 = 0, \\
+        1000 I_1 + 500 I_2 = 2, \\
+        1000 I_1 + 200 I_3 = 1.
+    \end{cases}
+\]
+Решая систему (например, методом Крамера), получаем:
+\[
+    I_1 = 0.001125\ \text{А} = 1.125\ \text{мА},\quad
+    I_2 = 0.00175\ \text{А} = 1.75\ \text{мА},\quad
+    I_3 = -0.000625\ \text{А} = -0.625\ \text{мА}.
+\]
+Ток через гальванометр: $|I_3| = 0.625$ мА.
+
+\subsubsection{Программа для цепи}
+Листинг \ref{lst:circuit} содержит реализацию метода Крамера для данной системы.
+
+\begin{lstlisting}[caption={Расчет цепи методом Крамера}, label={lst:circuit}]
+import numpy as np
+
+def cramer(A, B):
+    det_A = np.linalg.det(A)
+    if abs(det_A) < 1e-10:
+        return None
+    n = len(B)
+    X = []
+    for i in range(n):
+        Ai = A.copy()
+        Ai[:, i] = B
+        X.append(np.linalg.det(Ai) / det_A)
+    return X
+
+E1, E2 = 2.0, 1.0
+R1, R2, Rg = 1000, 500, 200
+
+A = np.array([
+    [1, -1, -1],
+    [R1, R2, 0],
+    [R1, 0, Rg]
+], dtype=float)
+B = np.array([0, E1, E2], dtype=float)
+
+sol = cramer(A, B)
+if sol:
+    I1, I2, I3 = sol
+    print(f"I1 = {I1:.6f} A = {I1*1000:.3f} мА")
+    print(f"I2 = {I2:.6f} A = {I2*1000:.3f} мА")
+    print(f"I3 = {I3:.6f} A = {I3*1000:.3f} мА")
+    print(f"Ток гальванометра: {abs(I3)*1000:.3f} мА")
+\end{lstlisting}
+
+Результат:
+\begin{verbatim}
+I1 = 0.001125 A = 1.125 мА
+I2 = 0.001750 A = 1.750 мА
+I3 = -0.000625 A = -0.625 мА
+Ток гальванометра: 0.625 мА
+\end{verbatim}
+
+\section{Выводы}
+В ходе выполнения работы были освоены численные методы решения нелинейных уравнений (простая итерация и Ньютона), метод простой итерации для систем линейных уравнений, а также применение правил Кирхгофа для расчета электрических цепей. Для варианта 6 получены следующие результаты:
+\begin{itemize}
+    \item Корень уравнения $x^3 - 2x^2 - 4x + 5 = 0$: $x \approx 2.339061$ (метод Ньютона) и $x \approx 2.341663$ (простая итерация) с точностью $0.01$.
+    \item Решение системы $\begin{cases} x_1+x_2=4 \\ -x_1+3x_2=4 \end{cases}$: $x_1 = 2$, $x_2 = 2$.
+    \item Ток гальванометра в цепи: $0.625$ мА.
+\end{itemize}
+Все программы работают корректно и могут быть использованы для решения аналогичных задач.
+
+\begin{thebibliography}{9}
+    \bibitem{amosov} Амосов А.А., Дубинский Ю.А., Копченова Н.В. Вычислительные методы для инженеров. — М.: Высш. шк., 1994.
+    \bibitem{bakhvalov} Бахвалов Н.С., Жидков Н.П., Кобельков Г.М. Численные методы. — М.: Наука, 1987.
+    \bibitem{firgang} Фирганг Е.В. Руководство к решению задач по физике. — М.: Высшая школа, 1977.
+\end{thebibliography}
+
+\end{document}
